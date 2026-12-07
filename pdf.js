@@ -52,10 +52,13 @@ function totals(p,y,inv){var c=p.c,sub=0;inv.lines.forEach(function(l){sub+=l.q*
   else if(tot>0){rr(c,bx,yy,540,80,18,'#E7F5EC');text(c,'FACTURE PAYÉE ✓',bx+270,yy+54,34,'#1a7a3a','800','center');yy+=80;}
   if(inv.note){c.font='400 28px '+FONT;var ly=y+48;text(c,'Note',M,ly,24,OR,'800');wrap(c,inv.note,520).slice(0,6).forEach(function(t,k){text(c,t,M,ly+44+k*38,28,GR,'400');});}
   return yy;}
-function foot(p,n,tot){var c=p.c;c.strokeStyle='#DDE5EC';c.lineWidth=2;c.beginPath();c.moveTo(M,H-130);c.lineTo(W-M,H-130);c.stroke();
-  text(c,'Merci de votre confiance · Opter pour la meilleure qualité',W/2,H-76,26,GR,'500','center');
-  text(c,'firdawsmultiservices.com',M,H-34,22,'#8a97a3','400');text(c,'Page '+n+' / '+tot,W-M,H-34,22,'#8a97a3','400','right');}
-function render(inv,logo){var pages=[],p=newPage(),y=head1(p,inv,logo);pages.push(p);y=tableHead(p,y);var LIM=H-170,TOT=420;
+var INFO=[['REGISTRE DE COMMERCE (RCCM)','MA.BKO.2023.A.10015'],['COMPTE BANQUE ATLANTIQUE','M1003730'],['SIÈGE SOCIAL','Bamako Niamakoro Cité Unicef']];
+function foot(p,n,tot){var c=p.c,cw=(W-2*M)/3;c.strokeStyle='#DDE5EC';c.lineWidth=2;c.beginPath();c.moveTo(M,H-240);c.lineTo(W-M,H-240);c.stroke();
+  INFO.forEach(function(it,i){var x=M+i*cw;text(c,it[0],x,H-198,19,OR,'800');c.font='600 25px '+FONT;wrap(c,it[1],cw-24).slice(0,2).forEach(function(t,k){text(c,t,x,H-160+k*32,25,INK,'600');});});
+  c.beginPath();c.moveTo(M,H-112);c.lineTo(W-M,H-112);c.stroke();
+  text(c,'Merci de votre confiance · Opter pour la meilleure qualité',W/2,H-68,26,GR,'500','center');
+  text(c,'firdawsmultiservices.com',M,H-30,22,'#8a97a3','400');text(c,'Page '+n+' / '+tot,W-M,H-30,22,'#8a97a3','400','right');}
+function render(inv,logo){var pages=[],p=newPage(),y=head1(p,inv,logo);pages.push(p);y=tableHead(p,y);var LIM=H-280,TOT=420;
   var m=document.createElement('canvas').getContext('2d');m.font='500 30px '+FONT;
   inv.lines.forEach(function(l,i){var ls=wrap(m,l.d,560),h=Math.max(78,ls.length*38+36);
     if(y+h>LIM){p=newPage();pages.push(p);y=head2(p,inv);y=tableHead(p,y);}
