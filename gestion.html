@@ -75,7 +75,7 @@ function facFields(f){return {num:{stringValue:f.num},nid:{integerValue:String(f
 function parseAll(a){
     facs=(a[4]&&a[4].documents||[]).map(parseFac);applyQ();facErr=!!(a[4]&&a[4].noFac);
     sorties=(a[0].documents||[]).map(function(d){var f=d.fields||{};return {id:d.name.split('/').pop(),type:fv(f,'type')||'',desc:fv(f,'desc')||'',date:fv(f,'date')||'',limite:fv(f,'limite')||'',prix:+fv(f,'prix')||0,total:+fv(f,'total')||0,reserve:+fv(f,'reserve')||0,lieu:fv(f,'lieu')||'',heures:fv(f,'heures')||'',ouvert:+fv(f,'ouvert')===1};}).sort(function(a,b){return a.date<b.date?1:-1;});
-    prods=((a[2]&&a[2].documents)||[]).map(function(d){var f=d.fields||{};return {id:d.name.split('/').pop(),nom:fv(f,'nom')||'',desc:fv(f,'desc')||'',prix:+fv(f,'prix')||0,img:fv(f,'img')||'',cat:fv(f,'cat')||'Autres produits',unite:fv(f,'unite')||'',dispo:fv(f,'dispo')===undefined?1:+fv(f,'dispo'),ts:+fv(f,'ts')||0};}).sort(function(a,b){return a.ts-b.ts;});
+    prods=((a[2]&&a[2].documents)||[]).map(function(d){var f=d.fields||{};return {id:d.name.split('/').pop(),nom:fv(f,'nom')||'',desc:fv(f,'desc')||'',prix:+fv(f,'prix')||0,img:fv(f,'img')||'',cat:fv(f,'cat')||'Autres produits',unite:fv(f,'unite')||'',dispo:fv(f,'dispo')===undefined?1:+fv(f,'dispo'),stock:fv(f,'stock')===undefined?null:+fv(f,'stock'),liv:fv(f,'livraison')||'',ts:+fv(f,'ts')||0};}).sort(function(a,b){return a.ts-b.ts;});
     shop=((a[3]&&a[3].documents)||[]).map(function(d){var f=d.fields||{};return {id:d.name.split('/').pop(),client:fv(f,'client')||'',tel:fv(f,'tel')||'',items:fv(f,'items')||'',total:+fv(f,'total')||0,nb:+fv(f,'nb')||0,mode:fv(f,'mode')||'',adr:fv(f,'adr')||'',ts:+fv(f,'ts')||0,st:fv(f,'st')||'new'};}).sort(function(a,b){return b.ts-a.ts;});
     cmds=(a[1].documents||[]).map(function(d){var f=d.fields||{};return {id:d.name.split('/').pop(),sortie:fv(f,'sortie')||'',client:fv(f,'client')||'',tel:fv(f,'tel')||'',qty:+fv(f,'qty')||0,ts:+fv(f,'ts')||0,st:fv(f,'st')||'new',note:fv(f,'note')||''};}).sort(function(a,b){return b.ts-a.ts;});
 }
@@ -169,6 +169,8 @@ function viewPro(){
      '<label>Nom du produit</label><input id="p_n" maxlength="60" value="'+esc(p.nom)+'" placeholder="ex. Poussins Kuroiler">'+
      '<label>Catégorie</label><select id="p_c">'+CATS.concat(['Nouvelle catégorie…']).map(function(c){return '<option'+((CATS.indexOf(p.cat)>=0?p.cat===c:c.indexOf('Nouvelle')===0)?' selected':'')+'>'+esc(c)+'</option>';}).join('')+'</select><input id="p_c2" maxlength="40" placeholder="Nom de la catégorie" value="'+(CATS.indexOf(p.cat)>=0?'':esc(p.cat))+'" style="margin-top:6px'+(CATS.indexOf(p.cat)>=0?';display:none':'')+'">'+
      '<label>Unité de vente</label><input id="p_u" maxlength="20" value="'+esc(p.unite)+'" placeholder="ex. kg, pièce, sachet, plateau">'+
+     '<label>Stock disponible (nombre ; laissez vide = pas de stock suivi)</label><input id="p_s" inputmode="numeric" value="'+(p.stock==null?'':esc(p.stock))+'" placeholder="ex. 500">'+
+     '<label>Livraison / disponibilité</label><select id="p_l"><option value="now"'+(p.liv==='now'||(!p.liv&&!p.id)?' selected':'')+'>Disponible tout de suite (déjà en stock)</option><option value="date"'+(p.liv&&p.liv!=='now'?' selected':'')+'>Livraison à une date</option><option value=""'+(!p.liv&&p.id?' selected':'')+'>Ne rien afficher</option></select><div id="p_lw" style="'+(p.liv&&p.liv!=='now'?'':'display:none')+'"><label>Date de livraison</label><input id="p_ld" type="date" value="'+(p.liv&&p.liv!=='now'?esc(p.liv):'')+'"></div>'+
      '<label>Prix en FCFA (laissez vide = « Prix : nous contacter »)</label><input id="p_p" inputmode="numeric" value="'+esc(p.prix||'')+'">'+
      '<label>Description (facultatif)</label><input id="p_d" maxlength="140" value="'+esc(p.desc)+'" placeholder="ex. congelés, bien emballés">'+
      '<label style="display:flex;gap:8px;align-items:center"><input id="p_o" type="checkbox" style="width:22px;height:22px" '+(p.dispo?'checked':'')+'> Disponible</label>'+
@@ -183,7 +185,8 @@ function viewPro(){
     h+='<div class="box"><div class="t" style="align-items:center;gap:12px">'+(p.img?'<img class="circ" src="'+p.img+'" alt="">':'<div class="circ"></div>')+
      '<div style="flex:1"><h2>'+esc(p.nom)+'</h2><div class="sm">'+(p.prix?fmt(p.prix)+' FCFA'+(p.unite?' / '+esc(p.unite):''):'Prix : nous contacter')+(p.desc?' · '+esc(p.desc):'')+'</div></div>'+
      '<label class="sw"><input type="checkbox" data-ptg="'+esc(p.id)+'" '+(p.dispo?'checked':'')+'><span></span></label></div>'+
-     '<div class="sm" style="margin-top:6px"><b style="color:'+(p.dispo?'#1a7a3a':'#C62828')+'">'+(p.dispo?'● Disponible':'● Indisponible')+'</b></div>'+
+     '<div class="sm" style="margin-top:6px"><b style="color:'+(p.dispo?'#1a7a3a':'#C62828')+'">'+(p.dispo?'● Disponible':'● Indisponible')+'</b>'+(p.liv?' · '+(p.liv==='now'?'Tout de suite':'Livraison '+esc(fd(p.liv))):'')+(p.stock==null?'':' · Stock : <b>'+fmt(p.stock)+'</b>'+(p.stock<=0?' <span style="color:#C62828">(épuisé)</span>':''))+'</div>'+
+     (p.stock==null?'':'<div class="row" style="margin-top:6px"><button class="alt" style="flex:1 1 20%;min-width:0;padding:0" data-stk="'+esc(p.id)+':-10">−10</button><button class="alt" style="flex:1 1 20%;min-width:0;padding:0" data-stk="'+esc(p.id)+':-1">−1</button><button class="alt" style="flex:1 1 20%;min-width:0;padding:0" data-stk="'+esc(p.id)+':1">+1</button><button class="alt" style="flex:1 1 20%;min-width:0;padding:0" data-stk="'+esc(p.id)+':10">+10</button></div>')+
      '<div class="row"><button class="alt" data-ped="'+esc(p.id)+'">Modifier</button><button class="red" data-pdel="'+esc(p.id)+'">Supprimer</button></div></div>';});});
   return h;
 }
@@ -300,6 +303,7 @@ function setSt(id,st,delta){
   return api('POST',':commit',{writes:w});
 }
 function bind(){
+  app.querySelectorAll('[data-stk]').forEach(function(b){b.onclick=function(){var p=b.dataset.stk.split(':'),pr=prods.filter(function(x){return x.id===p[0];})[0];if(!pr){return;}var n=Math.max(0,(pr.stock||0)+(+p[1]));run(api('PATCH','/produits/'+pr.id+'?updateMask.fieldPaths=stock&currentDocument.exists=true',{fields:{stock:{integerValue:String(n)}}}),'Stock : '+n);};});
   app.querySelectorAll('[data-hf]').forEach(function(b){b.onclick=function(){hf=b.dataset.hf;draw();};});
   app.querySelectorAll('[data-hr]').forEach(function(b){b.onclick=function(){var p=b.dataset.hr.split(':'),col=p[0]==='p'?'poussin_cmd':'shop_cmd';run(api('PATCH','/'+col+'/'+p[1]+'?updateMask.fieldPaths=st&currentDocument.exists=true',{fields:{st:{stringValue:p[2]}}}),'Remise dans la liste');};});
   app.querySelectorAll('[data-hx]').forEach(function(b){b.onclick=function(){if(!confirm('Supprimer définitivement ?')){return;}var p=b.dataset.hx.split(':');run(api('DELETE','/'+(p[0]==='p'?'poussin_cmd':'shop_cmd')+'/'+p[1]),'Supprimé');};});
@@ -361,8 +365,11 @@ function bind(){
       var old=id?prods.filter(function(x){return x.id===id;})[0]:null;
       var fields={nom:{stringValue:nom},desc:{stringValue:document.getElementById('p_d').value.trim().slice(0,140)},prix:{integerValue:String(prix)},cat:{stringValue:(document.getElementById('p_c').value.indexOf('Nouvelle')===0?document.getElementById('p_c2').value.trim():document.getElementById('p_c').value)||'Autres produits'},unite:{stringValue:document.getElementById('p_u').value.trim()},img:{stringValue:pimg||''},dispo:{integerValue:document.getElementById('p_o').checked?'1':'0'},ts:{integerValue:String(old&&old.ts?old.ts:Date.now())}};
       if(!id){id='p'+Date.now().toString(36);}
-      var q=Object.keys(fields).map(function(k){return 'updateMask.fieldPaths='+k;}).join('&');
+      var sv=document.getElementById('p_s').value.replace(/\s/g,'');if(sv!==''&&!/^\d{1,6}$/.test(sv)){alert('Le stock doit être un nombre entier.');return;}if(sv!==''){fields.stock={integerValue:sv};}
+      var lv=document.getElementById('p_l').value,ld=document.getElementById('p_ld').value;if(lv==='date'&&!ld){alert('Choisissez la date de livraison.');return;}fields.livraison={stringValue:lv==='date'?ld:lv};
+      var q=Object.keys(fields).concat(['stock']).filter(function(k,i,a){return a.indexOf(k)===i;}).map(function(k){return 'updateMask.fieldPaths='+k;}).join('&');
       editing=null;run(api('PATCH','/produits/'+id+'?'+q,{fields:fields}),'Produit enregistré');};}
+  var pl=document.getElementById('p_l');if(pl){pl.onchange=function(){document.getElementById('p_lw').style.display=pl.value==='date'?'':'none';};}
   var ty=document.getElementById('s_ty');if(ty){ty.onchange=function(){document.getElementById('s_ty2').style.display=ty.value==='Autre'?'':'none';};
     document.getElementById('s_cx').onclick=function(){editing=null;draw();};
     document.getElementById('s_ok').onclick=function(){
