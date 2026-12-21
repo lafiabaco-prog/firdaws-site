@@ -30,4 +30,6 @@ document.addEventListener('click',function(ev){
   requestAnimationFrame(function(){f.style.left=(window.innerWidth/2-12)+'px';f.style.top=(window.innerHeight-40)+'px';f.style.transform='scale(.4)';f.style.opacity='.4';});
   setTimeout(function(){f.remove();var bar=document.querySelector('#cart .bar');if(bar){bar.classList.remove('bump');void bar.offsetWidth;bar.classList.add('bump');}},720);
 },true);
+
+  try{var hero=document.getElementById('fxst');var on=function(){var y=hero?hero.getBoundingClientRect().bottom:200;document.body.classList.toggle('fxsc',y<0);};window.addEventListener('scroll',on,{passive:true});on();}catch(e){}
 })();
