@@ -1,0 +1,51 @@
+/* Animations Firdaws — fichier ajouté, n'affecte pas la logique des commandes */
+#fxs{position:fixed;inset:0;background:linear-gradient(160deg,#1D4664,#112D44);z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;transition:opacity .6s,visibility .6s}
+#fxs.out{opacity:0;visibility:hidden}
+#fxs img{width:150px;height:150px;animation:fxsp 1.2s cubic-bezier(.2,1.4,.4,1) both}
+#fxs h3{margin:18px 0 0;font-size:26px;letter-spacing:2px;animation:fxup .8s .5s both}
+#fxs p{color:#ffd9b3;margin:6px 0 0;animation:fxup .8s .8s both}
+#fxs i{display:block;width:140px;height:5px;border-radius:5px;background:rgba(255,255,255,.2);margin-top:26px;overflow:hidden}
+#fxs i:after{content:"";display:block;height:100%;background:#EC7C28;animation:fxld 1.6s linear forwards}
+#fxs button{position:absolute;bottom:40px;width:auto;height:auto;line-height:1.2;margin:0;background:none;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:30px;padding:9px 22px;font-size:14px;font-weight:500}
+@keyframes fxsp{from{transform:scale(.3) rotate(-20deg);opacity:0}}
+@keyframes fxld{from{width:0}to{width:100%}}
+@keyframes fxup{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.fxh{background:linear-gradient(160deg,#1D4664,#112D44);color:#fff;text-align:center;padding:26px 16px 78px;position:relative;overflow:hidden}
+.fxh:before,.fxh:after{content:"";position:absolute;border-radius:50%;background:rgba(236,124,40,.16);animation:fxfl 9s ease-in-out infinite}
+.fxh:before{width:220px;height:220px;left:-80px;top:10px}.fxh:after{width:180px;height:180px;right:-60px;bottom:-40px;animation-delay:-4s;background:rgba(255,255,255,.07)}
+@keyframes fxfl{50%{transform:translate(18px,-22px) scale(1.08)}}
+.fxh>*{position:relative;z-index:1}
+.fxl{width:92px;height:92px;opacity:0;transform:scale(.4) rotate(-12deg)}
+.fxh.go .fxl{animation:fxpop .9s cubic-bezier(.2,1.4,.4,1) .1s forwards}
+@keyframes fxpop{to{opacity:1;transform:none}}
+.fxh h2{margin:12px 0 0;font-size:21px;line-height:1.3;opacity:0}
+.fxh .fxs2{margin-top:6px;font-size:14px;color:#ffd9b3;opacity:0}
+.fxh .fxb{display:inline-block;width:auto;height:auto;line-height:1.2;margin-top:16px;padding:13px 30px;border-radius:40px;background:#EC7C28;color:#fff;font-size:16px;opacity:0}
+.fxh.go h2{animation:fxup .7s .5s forwards}.fxh.go .fxs2{animation:fxup .7s .75s forwards}
+.fxh.go .fxb{animation:fxup .7s 1s forwards,fxpulse 2.2s 2s infinite}
+@keyframes fxpulse{0%{box-shadow:0 0 0 0 rgba(236,124,40,.7)}70%{box-shadow:0 0 0 18px rgba(236,124,40,0)}100%{box-shadow:0 0 0 0 rgba(236,124,40,0)}}
+.fxst{background:#12304A;color:#fff;display:flex;justify-content:space-around;text-align:center;padding:16px 8px}
+.fxst div{opacity:0;transform:translateY(16px);transition:.6s}.fxst.in div{opacity:1;transform:none}
+.fxst div:nth-child(2){transition-delay:.15s}.fxst div:nth-child(3){transition-delay:.3s}
+.fxst strong{display:block;font-size:30px;color:#EC7C28;line-height:1.1}.fxst span{font-size:12px;opacity:.9}
+.gnd{position:absolute;left:0;right:0;bottom:0;height:70px;z-index:2;pointer-events:none;overflow:hidden}
+.ch{position:absolute;bottom:4px;left:-70px;pointer-events:auto;cursor:pointer;animation:fxrun linear infinite}
+.ch .in2{animation:fxbob .35s ease-in-out infinite}
+.cs{width:100%;height:100%;display:block;overflow:visible}
+.lg2{stroke:#EC7C28;stroke-width:3;fill:none;stroke-linecap:round;transform-origin:50% 0}
+.l1{animation:fxst .35s linear infinite}.l2{animation:fxst .35s linear infinite reverse}
+@keyframes fxst{0%{transform:rotate(-22deg)}50%{transform:rotate(22deg)}100%{transform:rotate(-22deg)}}
+@keyframes fxbob{50%{transform:translateY(-5px)}}
+@keyframes fxrun{from{transform:translateX(0)}to{transform:translateX(calc(100vw + 140px))}}
+.ch.jump{animation-play-state:paused}.ch.jump .in2{animation:fxjmp .6s ease}
+@keyframes fxjmp{40%{transform:translateY(-46px) rotate(-10deg)}}
+.pi{position:absolute;bottom:62px;left:10px;background:#fff;color:#1D4664;font:700 13px system-ui;padding:4px 10px;border-radius:12px;opacity:0;white-space:nowrap;transition:.2s}
+.ch.jump .pi{opacity:1}
+.fe{position:absolute;top:-20px;width:9px;height:16px;border-radius:50%;background:rgba(255,210,63,.75);animation:fxfall linear infinite;z-index:0}
+@keyframes fxfall{to{transform:translateY(420px) rotate(260deg) translateX(30px)}}
+.pc.rv{opacity:0;transform:translateY(34px) scale(.97)}
+.pc.rv.in{opacity:1;transform:none;transition:opacity .55s ease,transform .55s cubic-bezier(.2,.9,.3,1)}
+.pc:active{transform:scale(.98)}
+.fly{position:fixed;width:24px;height:24px;border-radius:50%;background:#EC7C28;z-index:99;pointer-events:none;transition:all .7s cubic-bezier(.5,-.2,.7,.5)}
+.bar.bump{animation:fxbump .45s}@keyframes fxbump{40%{transform:scale(1.04)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fxl,.fxh h2,.fxh .fxs2,.fxh .fxb,.fxst div{opacity:1!important;transform:none!important}#fxs{display:none}.gnd,.fe{display:none}.pc.rv{opacity:1!important;transform:none!important}}

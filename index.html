@@ -39,8 +39,13 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:24px}
 #cart .bar,#cart .sheet{max-width:640px}
 }
 @media(min-width:1200px){.grid{grid-template-columns:repeat(5,1fr)}}
-</style></head><body>
+</style>
+<link rel="stylesheet" href="fx.css"></head><body>
+<div id="fxs"><img src="logo-rond.png" alt=""><h3>FIRDAWS</h3><p>Opter pour la meilleure qualité</p><i></i><button type="button">Passer</button></div>
+
 <div class="hd2"><div class="hr"><img src="logo-icon.png" alt="" onerror="this.remove()"><div><h1>FIRDAWS MULTI-SERVICES</h1><span>Opter pour la meilleure qualité</span></div></div><div class="chips" id="chips"></div></div>
+<div class="fxh" id="fxh"><i class="fe" style="left:8%;animation-duration:9s;animation-delay:-1s"></i><i class="fe" style="left:28%;animation-duration:12s;animation-delay:-5s"></i><i class="fe" style="left:52%;animation-duration:10s;animation-delay:-3s"></i><i class="fe" style="left:72%;animation-duration:13s;animation-delay:-8s"></i><i class="fe" style="left:90%;animation-duration:11s;animation-delay:-2s"></i><img class="fxl" src="logo-rond.png" alt="Firdaws"><h2>Poussins, volaille et produits de qualité</h2><div class="fxs2">Commandez en ligne · retrait sur place ou livraison à Bamako</div><button type="button" class="fxb" id="fxgo">Voir les produits</button><div class="gnd"><div class="ch" style="width:58px;height:58px;animation-duration:11s;animation-delay:0.5s"><div class="pi">Piou !</div><div class="in2"><svg viewBox="0 0 64 64" class="cs"><g><path class="lg2 l1" d="M27 50v9m-4 0h8"/><path class="lg2 l2" d="M37 50v9m-4 0h8"/></g><g><circle cx="31" cy="36" r="18" fill="#FFD23F"/><ellipse cx="24" cy="38" rx="9" ry="7" fill="#F2B01E"/><circle cx="42" cy="21" r="12" fill="#FFD23F"/><path d="M52 19l9 4-9 4z" fill="#EC7C28"/><circle cx="45" cy="19" r="2.3" fill="#222"/><path d="M38 9q3-6 6-1M42 8q3-5 6 0" stroke="#F2B01E" stroke-width="2" fill="none" stroke-linecap="round"/></g></svg></div></div><div class="ch" style="width:44px;height:44px;animation-duration:14s;animation-delay:3.5s"><div class="pi">Piou !</div><div class="in2"><svg viewBox="0 0 64 64" class="cs"><g><path class="lg2 l1" d="M27 50v9m-4 0h8"/><path class="lg2 l2" d="M37 50v9m-4 0h8"/></g><g><circle cx="31" cy="36" r="18" fill="#FFD23F"/><ellipse cx="24" cy="38" rx="9" ry="7" fill="#F2B01E"/><circle cx="42" cy="21" r="12" fill="#FFD23F"/><path d="M52 19l9 4-9 4z" fill="#EC7C28"/><circle cx="45" cy="19" r="2.3" fill="#222"/><path d="M38 9q3-6 6-1M42 8q3-5 6 0" stroke="#F2B01E" stroke-width="2" fill="none" stroke-linecap="round"/></g></svg></div></div><div class="ch" style="width:50px;height:50px;animation-duration:9s;animation-delay:6.5s"><div class="pi">Piou !</div><div class="in2"><svg viewBox="0 0 64 64" class="cs"><g><path class="lg2 l1" d="M27 50v9m-4 0h8"/><path class="lg2 l2" d="M37 50v9m-4 0h8"/></g><g><circle cx="31" cy="36" r="18" fill="#FFD23F"/><ellipse cx="24" cy="38" rx="9" ry="7" fill="#F2B01E"/><circle cx="42" cy="21" r="12" fill="#FFD23F"/><path d="M52 19l9 4-9 4z" fill="#EC7C28"/><circle cx="45" cy="19" r="2.3" fill="#222"/><path d="M38 9q3-6 6-1M42 8q3-5 6 0" stroke="#F2B01E" stroke-width="2" fill="none" stroke-linecap="round"/></g></svg></div></div><div class="ch" style="width:38px;height:38px;animation-duration:16s;animation-delay:9s"><div class="pi">Piou !</div><div class="in2"><svg viewBox="0 0 64 64" class="cs"><g><path class="lg2 l1" d="M27 50v9m-4 0h8"/><path class="lg2 l2" d="M37 50v9m-4 0h8"/></g><g><circle cx="31" cy="36" r="18" fill="#FFD23F"/><ellipse cx="24" cy="38" rx="9" ry="7" fill="#F2B01E"/><circle cx="42" cy="21" r="12" fill="#FFD23F"/><path d="M52 19l9 4-9 4z" fill="#EC7C28"/><circle cx="45" cy="19" r="2.3" fill="#222"/><path d="M38 9q3-6 6-1M42 8q3-5 6 0" stroke="#F2B01E" stroke-width="2" fill="none" stroke-linecap="round"/></g></svg></div></div></div></div>
+<div class="fxst" id="fxst"><div><strong>0</strong><span>catégories de produits</span></div><div><strong>0</strong><span>étapes pour commander</span></div><div><strong>0</strong><span>paiement en ligne</span></div></div>
 <div class="w" id="app" style="padding-bottom:90px"><div class="box sm">Chargement…</div></div>
 <script>
 (function(){
@@ -97,7 +102,7 @@ function drawP(){var e=document.getElementById('prod');if(!e){return;}drawChips(
   e.querySelectorAll('[data-p]').forEach(function(b){b.onclick=function(){var i=b.dataset.p;C[i]=Math.min(lim(i),(C[i]||0)+((C[i]||0)?stp(i):(hasQ(PR[i])&&PR[i].cat==='Poussins'?Math.min(10,lim(i)):1)));drawP();};});
   e.querySelectorAll('[data-q]').forEach(function(b){b.onchange=function(){var i=b.dataset.q,n=Math.floor(+b.value);if(!(n>0)){delete C[i];}else{C[i]=Math.min(lim(i),n);}drawP();};});
   e.querySelectorAll('[data-m]').forEach(function(b){b.onclick=function(){var i=b.dataset.m;C[i]=(C[i]||0)-stp(i);if(C[i]<=0){delete C[i];}drawP();};});
-  drawCart();}
+  drawCart();window.fxCards&&fxCards();window.fxStats&&fxStats(cats.length);}
 var CO=false,F={c:'',t:'',m:'Retrait sur place',a:''},DONE=null;
 function cartLines(){return Object.keys(C).filter(function(i){return PR[i];}).map(function(i){return {p:PR[i],q:C[i]};});}
 function drawCart(){var el=document.getElementById('cart');if(!el){el=document.createElement('div');el.id='cart';document.body.appendChild(el);}
@@ -194,4 +199,5 @@ function send(s,max){
 }
 load();
 })();
-</script></body></html>
+</script>
+<script src="fx.js"></script></body></html>
