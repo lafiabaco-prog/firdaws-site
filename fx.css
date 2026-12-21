@@ -25,9 +25,9 @@
 .fxh.go .fxb{animation:fxup .7s 1s forwards,fxpulse 2.2s 2s infinite}
 @keyframes fxpulse{0%{box-shadow:0 0 0 0 rgba(236,124,40,.7)}70%{box-shadow:0 0 0 18px rgba(236,124,40,0)}100%{box-shadow:0 0 0 0 rgba(236,124,40,0)}}
 .fxst{background:#12304A;color:#fff;display:flex;justify-content:space-around;text-align:center;padding:16px 8px}
-.fxst div{opacity:0;transform:translateY(16px);transition:.6s}.fxst.in div{opacity:1;transform:none}
+.fxst div{flex:1;padding:0 6px;opacity:0;transform:translateY(16px);transition:.6s}.fxst.in div{opacity:1;transform:none}
 .fxst div:nth-child(2){transition-delay:.15s}.fxst div:nth-child(3){transition-delay:.3s}
-.fxst strong{display:block;font-size:30px;color:#EC7C28;line-height:1.1}.fxst span{font-size:12px;opacity:.9}
+.fxst strong{display:block;font-size:30px;color:#EC7C28;line-height:1.1}.fxst span{display:block;font-size:12px;line-height:1.25;opacity:.9}
 .gnd{position:absolute;left:0;right:0;bottom:0;height:70px;z-index:2;pointer-events:none;overflow:hidden}
 .ch{position:absolute;bottom:4px;left:-70px;pointer-events:auto;cursor:pointer;animation:fxrun linear infinite}
 .ch .in2{animation:fxbob .35s ease-in-out infinite}
