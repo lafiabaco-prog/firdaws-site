@@ -162,7 +162,7 @@ function loadP(){
     if(S.length||document.getElementById('prod')){drawP();}
   }).catch(function(){});
 }
-var C={},STEPMAX=500;function pa(p){return p.promo>0&&p.dispo&&(!p.pfin||p.pfin>=today());}function up(p){return pa(p)?p.promo:p.prix;}function fq(p,q){return pa(p)&&p.pb>0&&p.pf>0?Math.floor(q/p.pb)*p.pf:0;}
+var C={},STEPMAX=500;window.fxGet=function(){return {PR:PR,pa:pa};};function pa(p){return p.promo>0&&p.dispo&&(!p.pfin||p.pfin>=today());}function up(p){return pa(p)?p.promo:p.prix;}function fq(p,q){return pa(p)&&p.pb>0&&p.pf>0?Math.floor(q/p.pb)*p.pf:0;}
 function promoBan(){var L=PR.filter(pa);if(!L.length){return '';}var of=[],nt=[],fin='';L.forEach(function(p){if(p.pb>0&&p.pf>0){var t=p.pb+' achetés = '+p.pf+' offerts';if(of.indexOf(t)<0){of.push(t);}}if(p.pn&&nt.indexOf(p.pn)<0){nt.push(p.pn);}if(p.pfin&&(!fin||p.pfin<fin)){fin=p.pfin;}});
   return '<div class="promo"><b>🔥 PROMO'+(fin?' · jusqu\'au '+esc(fd(fin)):'')+'</b>'+L.map(function(p){return '<div>🐥 '+esc(p.nom)+' : <b>'+fmt(p.promo)+' F</b>'+(p.prix&&p.prix>p.promo?' <s>'+fmt(p.prix)+'</s>':'')+(p.unite?' / '+esc(p.unite):'')+'</div>';}).join('')+of.map(function(t){return '<div>🎁 '+esc(t)+'</div>';}).join('')+nt.map(function(t){return '<div class="sm" style="color:#fff">'+esc(t)+'</div>';}).join('')+'</div>';}
 function hasQ(p){return p.stock!=null||!!p.liv;}function lim(i){var p=PR[i];if(!p){return 99;}if(p.stock!=null){return Math.max(0,Math.min(p.stock,STEPMAX));}return p.cat==='Poussins'&&p.liv?STEPMAX:99;}function stp(i){var p=PR[i];return p&&p.cat==='Poussins'&&hasQ(p)?10:1;}
@@ -331,6 +331,11 @@ input[type=range]{flex:1;accent-color:#EC7C28;height:34px}
 .sc .on{outline:2px solid #EC7C28}
 .cta{display:block;text-align:center;background:#EC7C28;color:#fff;text-decoration:none;font-weight:800;font-size:18px;padding:16px;border-radius:16px;box-shadow:0 6px 0 #b85d17;margin-top:6px}
 .cta:active{transform:translateY(3px);box-shadow:0 3px 0 #b85d17}
+.cta.navy{background:#1D4664;box-shadow:0 6px 0 #0d2a40}.cta.navy:active{box-shadow:0 3px 0 #0d2a40}
+.fr{padding:10px 0;border-bottom:1px solid #E3EAF0}.fh{display:flex;justify-content:space-between;align-items:center;font-size:15px}.ft em{font-style:normal;background:#FFF1E0;color:#B85D17;font-size:11px;font-weight:700;border-radius:8px;padding:2px 7px;white-space:nowrap;margin-left:4px}.fd{color:#5b7488;font-size:12px}
+.fb{margin-top:8px;background:#F0F5F9;border-radius:12px;padding:10px}.fb select{width:100%;font-size:14px;padding:9px;border:2px solid #D8E3EC;border-radius:10px;background:#fff;color:#12304A;margin-bottom:6px}.pn{display:block;font-weight:700;font-size:14px;margin-bottom:4px}.pl{font-size:13.5px;color:#3b5870}
+.mb{display:block;text-align:center;background:#1D4664;color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:11px;border-radius:12px;margin-top:8px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 12px}.seg button{border:2px solid #D5E2EC;background:#fff;border-radius:14px;padding:9px 6px;font:700 14px inherit;font-family:inherit;color:#12304A}.seg button small{font-weight:500;font-size:11.5px;color:#5b7488}.seg button.on{border-color:#EC7C28;background:#FFF4EA}.alt{font-size:13px;color:#3b5870;text-align:center;margin:8px 0 0;background:#F0F5F9;border-radius:10px;padding:8px}
 .note{font-size:12px;color:#5b7488;line-height:1.45;margin:12px 4px 0;text-align:center}
 .tip{background:#FFF4E6;border-left:5px solid #EC7C28;border-radius:12px;padding:11px 13px;font-size:14px;margin-top:12px;line-height:1.4}
 </style></head><body>
@@ -343,13 +348,15 @@ input[type=range]{flex:1;accent-color:#EC7C28;height:34px}
   <div class="row"><input type="range" id="nb" min="20" max="1000" step="10" value="100"><span class="val" id="nbv">100</span></div>
   <label>Prix de vente d'un poulet (FCFA)</label>
   <div class="row"><input type="range" id="pv" min="2000" max="4500" step="50" value="3000"><span class="val" id="pvv">3 000</span></div>
+  <label>Durée d'élevage avant la vente</label>
+  <div class="row"><input type="range" id="du" min="30" max="42" step="1" value="35"><span class="val" id="duv">35 j</span></div>
   <label>Poulets perdus (mortalité)</label>
   <div class="row"><input type="range" id="mo" min="0" max="25" step="1" value="7"><span class="val" id="mov">7 %</span></div>
  </div>
  <div class="card big">
   <div class="l">Votre bénéfice estimé</div>
   <div class="n" id="profit">0 F</div>
-  <div class="l" id="sub"></div>
+  <div class="l" id="sub"></div><div class="alt" id="alt"></div>
   <div class="grid">
    <div class="mini"><div class="l">Ventes</div><div class="n" id="rev">0</div></div>
    <div class="mini"><div class="l">Dépenses</div><div class="n" id="cost">0</div></div>
@@ -359,44 +366,73 @@ input[type=range]{flex:1;accent-color:#EC7C28;height:34px}
   <div class="bar" id="bar"></div><div class="leg" id="leg"></div>
   <div class="tip" id="tip"></div>
  </div>
+ <div class="card"><h2>🌾 Aliment nécessaire</h2>
+  <div class="seg" id="seg"><button data-f="0.75" class="on" type="button">Élevage réel<br><small>75 % de Cobb500</small></button><button data-f="1" type="button">Cobb500 idéal<br><small>100 % du tableau</small></button></div>
+  <div class="big"><div class="n" id="kg" style="font-size:40px;color:#1D4664">0 kg</div><div class="l" id="sacs"></div></div>
+  <div class="grid"><div class="mini"><div class="l">Par poulet vendu</div><div class="n" id="kgp">0 kg</div></div><div class="mini"><div class="l">Poids attendu à la vente</div><div class="n" id="pds">0 kg</div></div></div>
+  <div class="l" style="margin:14px 0 6px;font-weight:700;color:#12304A;font-size:14px">À acheter, par type d'aliment</div><div id="ph"></div>
+  <p class="note" style="text-align:left;margin:10px 0 0">Cobb500 = consommation théorique en conditions idéales. « Élevage réel » = 75 % de ce tableau, proche de ce que mange un élevage ordinaire. Les prix d'aliment sont ceux de la boutique aujourd'hui : ils peuvent changer d'un moment à l'autre.</p></div>
  <div class="card"><h2>📊 Et si les choses changent ?</h2>
   <div class="sc" id="sc"></div></div>
  <div class="card"><h2>⚙️ Affiner les coûts <small style="font-weight:400;color:#5b7488">(modifiables)</small></h2>
   <label>Prix d'un poussin (FCFA)</label><input class="num" id="c1" type="number" inputmode="numeric" value="750">
-  <label>Aliment par poulet jusqu'à la vente (FCFA)</label><input class="num" id="c2" type="number" inputmode="numeric" value="1280">
+  <label>Prix d'un sac de 50 kg si l'aliment n'est pas encore en boutique (FCFA)</label><input class="num" id="c2" type="number" inputmode="numeric" value="17500">
   <label>Santé : vaccins, vitamines (FCFA par poussin)</label><input class="num" id="c3" type="number" inputmode="numeric" value="135">
   <label>Autres : litière, charbon, main-d'œuvre… (FCFA par poussin)</label><input class="num" id="c4" type="number" inputmode="numeric" value="150">
  </div>
- <a class="cta" href="#" onclick="parent.postMessage('fxprod','*');return false">Commander mes poussins</a>
+ <a class="cta" href="#" onclick="parent.postMessage('fxprod','*');return false">🐥 Commander mes poussins</a><a class="cta navy" href="#" onclick="parent.postMessage('fxfeed','*');return false" style="margin-top:14px">🌾 Commander l'aliment</a>
  <p class="note">Estimation basée sur les chiffres d'un vrai élevage de 260 poulets de chair (vente vers 38-40 jours). Les résultats réels dépendent de votre élevage, du prix du marché et de la mortalité. Ce n'est pas une garantie de gain.</p>
 </div>
 <script>
 (function(){
+var CF=[180, 220, 264, 314, 371, 435, 508, 588, 672, 763, 861, 966, 1077, 1195, 1320, 1451, 1588, 1731, 1880, 2034, 2194, 2359, 2528, 2702, 2880, 3063, 3250, 3441, 3635, 3833, 4035, 4241, 4450, 4663, 4880, 5100, 5324, 5552, 5784, 6020, 6259, 6502, 6749, 6999, 7252, 7508, 7766, 8026, 8287, 8549],CW=[42, 55, 71, 90, 112, 138, 168, 202, 240, 283, 330, 382, 440, 503, 570, 639, 711, 786, 864, 945, 1029, 1116, 1205, 1296, 1390, 1486, 1583, 1682, 1783, 1886, 1989, 2094, 2200, 2306, 2413, 2521, 2629, 2738, 2846, 2954, 3062, 3170, 3278, 3384, 3490, 3595, 3699, 3801, 3902, 4001, 4099, 4195, 4289, 4380, 4470, 4557, 4641];
 var $=function(i){return document.getElementById(i)};
 function f(n){return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f')}
+function d1(n){return (Math.round(n*10)/10).toString().replace('.',',')}
+function cum(d){d=Math.max(0,Math.min(56,Math.round(d)));return d<7?Math.round(CF[0]*d/7):CF[d-7]}
+var T=[{k:'pre',nom:'Prédémarrage',a:0,b:10,badge:'Koudijs recommandé'},{k:'dem',nom:'Démarrage',a:10,b:21,badge:''},{k:'fin',nom:'Finition',a:21,b:56,badge:''}];
+var FEED=[],SEL={},FAC=0.75;
+function kgBetween(a,b,nb,mo,days){a=Math.min(a,days);b=Math.min(b,days);if(b<=a)return 0;var g=cum(b)-cum(a);return FAC*(nb*(1-mo/100)*g/1000+nb*(mo/100)*g/2000)}
+function opts(k){return FEED.filter(function(x){return x.type===k})}
+function chosen(k){var o=opts(k);if(!o.length)return null;var id=SEL[k];for(var i=0;i<o.length;i++){if(o[i].id===id)return o[i]}return o[0]}
+function ppk(k,sac){var c=chosen(k);return c&&c.kg>0?c.prix/c.kg:sac/50}
+function calc(nb,pv,mo,u,days,sac){var sold=nb*(1-mo/100),kg=0,feed=0;T.forEach(function(t){var k=kgBetween(t.a,t.b,nb,mo,days);kg+=k;feed+=k*ppk(t.k,sac)});var cost=nb*(u[0]+u[2]+u[3])+feed,rev=sold*pv;return{sold:sold,kg:kg,feed:feed,cost:cost,rev:rev,profit:rev-cost}}
 var shown={profit:0};
-function calc(nb,pv,mo,u){var sold=nb*(1-mo/100);var cost=nb*(u[0]+u[1]+u[2]+u[3]);var rev=sold*pv;return{sold:sold,cost:cost,rev:rev,profit:rev-cost}}
-function units(){return [+$('c1').value||0,+$('c2').value||0,+$('c3').value||0,+$('c4').value||0]}
-function count(el,to,suffix,key){var from=shown[key]||0,t0=performance.now();
- (function step(t){var k=Math.min(1,(t-t0)/450),e=1-Math.pow(1-k,3),v=from+(to-from)*e;el.textContent=(v<0?'−':'')+f(Math.abs(v))+suffix;if(k<1)requestAnimationFrame(step);else shown[key]=to})(t0)}
+function count(el,to,suffix,key){var from=shown[key]||0,t0=performance.now();(function step(t){var k=Math.min(1,(t-t0)/450),e=1-Math.pow(1-k,3),v=from+(to-from)*e;el.textContent=(v<0?'\u2212':'')+f(Math.abs(v))+suffix;if(k<1)requestAnimationFrame(step);else shown[key]=to})(t0)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function run(){
- var nb=+$('nb').value,pv=+$('pv').value,mo=+$('mo').value,u=units();
- $('nbv').textContent=f(nb);$('pvv').textContent=f(pv);$('mov').textContent=mo+' %';
- var r=calc(nb,pv,mo,u);
+ var nb=+$('nb').value,pv=+$('pv').value,mo=+$('mo').value,days=+$('du').value,sac=+$('c2').value||0,u=[+$('c1').value||0,0,+$('c3').value||0,+$('c4').value||0];
+ $('nbv').textContent=f(nb);$('pvv').textContent=f(pv);$('mov').textContent=mo+' %';$('duv').textContent=days+' j';
+ var r=calc(nb,pv,mo,u,days,sac);
  var p=$('profit');p.className='n '+(r.profit>=0?'pos':'neg');count(p,r.profit,' F','profit');
- $('sub').textContent=r.profit>=0?'pour '+f(nb)+' poussins, soit environ '+f(r.sold)+' poulets vendus':'à ce prix, vous perdez de l\'argent';
+ var sv=FAC;FAC=sv>0.9?0.75:1;var ro=calc(nb,pv,mo,u,days,sac);FAC=sv;
+ $('alt').innerHTML=(sv>0.9?'Si vos poulets mangent comme un <b>élevage réel (75 %)</b> : ':'Si vos poulets mangent <b>100 % du tableau Cobb500</b> : ')+'<b>'+(ro.profit<0?'\u2212':'')+f(Math.abs(ro.profit))+' F</b>';
+ $('sub').textContent=r.profit>=0?'pour '+f(nb)+' poussins, soit environ '+f(r.sold)+' poulets vendus':"à ce prix, vous perdez de l'argent";
  $('rev').textContent=f(r.rev)+' F';$('cost').textContent=f(r.cost)+' F';
- $('pp').textContent=f(r.sold?r.profit/r.sold:0)+' F';
- $('be').textContent=f(r.sold?r.cost/r.sold:0)+' F';
- var tot=nb*u.reduce(function(a,b){return a+b},0)||1,cols=['#1D4664','#EC7C28','#8FB3CF','#F3C27E'],nm=['Poussins','Aliment','Santé','Autres'];
- $('bar').innerHTML=u.map(function(x,i){return '<i style="width:'+(x*nb/tot*100)+'%;background:'+cols[i]+'"></i>'}).join('');
- $('leg').innerHTML=u.map(function(x,i){return '<span><b style="background:'+cols[i]+'"></b>'+nm[i]+' '+Math.round(x*nb/tot*100)+' %</span>'}).join('');
- var perc=Math.round(u[1]/(u.reduce(function(a,b){return a+b},0)||1)*100);
- $('tip').innerHTML='💡 <b>L\'aliment pèse '+perc+' % de vos dépenses.</b> Chaque poulet qui meurt vous coûte environ <b>'+f(u.reduce(function(a,b){return a+b},0)*0+pv)+' F</b> de vente perdue.';
+ $('pp').textContent=f(r.sold?r.profit/r.sold:0)+' F';$('be').textContent=f(r.sold?r.cost/r.sold:0)+' F';
+ var parts=[nb*u[0],r.feed,nb*u[2],nb*u[3]],tot=parts.reduce(function(a,b){return a+b},0)||1,cols=['#1D4664','#EC7C28','#8FB3CF','#F3C27E'],nm=['Poussins','Aliment','Santé','Autres'];
+ $('bar').innerHTML=parts.map(function(x,i){return '<i style="width:'+(x/tot*100)+'%;background:'+cols[i]+'"></i>'}).join('');
+ $('leg').innerHTML=parts.map(function(x,i){return '<span><b style="background:'+cols[i]+'"></b>'+nm[i]+' '+Math.round(x/tot*100)+' %</span>'}).join('');
+ $('tip').innerHTML="\ud83d\udca1 <b>L'aliment pèse "+Math.round(r.feed/tot*100)+" % de vos dépenses.</b> Chaque poulet qui meurt vous coûte environ <b>"+f(pv)+" F</b> de vente perdue.";
+ $('kg').textContent=f(r.kg)+' kg';$('sacs').textContent='\u2248 '+d1(r.kg/50)+' sacs de 50 kg';
+ $('kgp').textContent=d1(r.sold?r.kg/r.sold:0)+' kg';$('pds').textContent=d1(CW[Math.min(56,days)]/1000)+' kg';
+ var html='';
+ T.forEach(function(t){var k=kgBetween(t.a,t.b,nb,mo,days);if(k<=0)return;var o=opts(t.k),c=chosen(t.k),sacs=c&&c.kg?k/c.kg:k/50,cost=k*ppk(t.k,sac);
+  html+='<div class="fr"><div class="fh"><span class="ft">'+t.nom+(t.badge?' <em>'+t.badge+'</em>':'')+'</span><b>'+f(k)+' kg</b></div><small class="fd">jour '+(t.a+1)+' à '+Math.min(t.b,days)+'</small>';
+  if(c){html+='<div class="fb">'+(o.length>1?'<select data-k="'+t.k+'">'+o.map(function(x){return '<option value="'+esc(x.id)+'"'+(x.id===c.id?' selected':'')+'>'+esc(x.nom)+' \u00b7 '+f(x.prix)+' F</option>'}).join('')+'</select>':'<span class="pn">'+esc(c.nom)+'</span>')+
+   '<div class="pl">'+d1(sacs)+' sac'+(sacs>=2?'s':'')+' de '+d1(c.kg)+' kg \u00b7 <b>\u2248 '+f(cost)+' F</b></div><a class="mb" href="#" data-id="'+esc(c.id)+'">Commander</a></div>'}
+  else{html+='<div class="pl">\u2248 '+d1(k/50)+' sacs de 50 kg \u00b7 <b>\u2248 '+f(cost)+' F</b></div>'}
+  html+='</div>'});
+ $('ph').innerHTML=html;
  var S=[['Prudent',pv-300,Math.min(25,mo+5)],['Votre choix',pv,mo],['Optimiste',pv+300,Math.max(0,mo-3)]];
- $('sc').innerHTML=S.map(function(s,i){var x=calc(nb,s[1],s[2],u);return '<div class="'+(i==1?'on':'')+'"><small>'+s[0]+'<br>'+f(s[1])+' F · '+s[2]+' %</small><strong class="'+(x.profit>=0?'pos':'neg')+'">'+(x.profit<0?'−':'')+f(Math.abs(x.profit))+' F</strong></div>'}).join('');
+ $('sc').innerHTML=S.map(function(s,i){var x=calc(nb,s[1],s[2],u,days,sac);return '<div class="'+(i==1?'on':'')+'"><small>'+s[0]+'<br>'+f(s[1])+' F \u00b7 '+s[2]+' %</small><strong class="'+(x.profit>=0?'pos':'neg')+'">'+(x.profit<0?'\u2212':'')+f(Math.abs(x.profit))+' F</strong></div>'}).join('');
 }
-['nb','pv','mo','c1','c2','c3','c4'].forEach(function(i){$(i).addEventListener('input',run)});
+$('seg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;FAC=+b.getAttribute('data-f');[].forEach.call($('seg').children,function(x){x.classList.toggle('on',x===b)});run()});
+$('ph').addEventListener('change',function(e){var s=e.target.closest('select');if(s){SEL[s.getAttribute('data-k')]=s.value;run()}});
+$('ph').addEventListener('click',function(e){var a=e.target.closest('a.mb');if(a){e.preventDefault();try{parent.postMessage({t:'fxprodid',id:a.getAttribute('data-id')},'*')}catch(x){}}});
+window.addEventListener('message',function(e){var d=e.data;if(d&&d.t==='feed'&&Array.isArray(d.list)){FEED=d.list;run()}});
+try{parent.postMessage({t:'fxfeedreq'},'*')}catch(x){}
+['nb','pv','mo','du','c1','c2','c3','c4'].forEach(function(i){$(i).addEventListener('input',run)});
 run();
 })();
 <\/script></body></html>
@@ -437,11 +473,16 @@ document.addEventListener('click',function(ev){
 })();
 
 (function(){var ov=document.getElementById('fxcalc'),fr=document.getElementById('fxcf'),loaded=false;
-function open(){if(!loaded){var t=document.getElementById('fxcsrc').textContent.replace(/<\\\/script>/g,'</'+'script>');fr.srcdoc=t;loaded=true;}ov.classList.add('on');document.documentElement.style.overflow='hidden';}
+function open(){if(!loaded){var t=document.getElementById('fxcsrc').textContent.replace(/<\\\/script>/g,'</'+'script>');fr.srcdoc=t;loaded=true;}ov.classList.add('on');document.documentElement.style.overflow='hidden';[400,1500,3500].forEach(function(ms){setTimeout(function(){try{fr.contentWindow.postMessage({t:'feed',list:feedList()},'*');}catch(x){}},ms);});}
 function close(){ov.classList.remove('on');document.documentElement.style.overflow='';}
 function sync(){if(location.hash==='#simulateur'){open();}else{close();}}
 window.addEventListener('hashchange',sync);
+function feedList(){var o=[];try{var g=window.fxGet(),PR=g.PR,pa=g.pa;PR.forEach(function(p,i){if(!p.dispo||!/aliment/i.test(p.cat||''))return;var t=/pr[eé]\s*-?\s*d[eé]marrage/i.test(p.nom)?'pre':/finition/i.test(p.nom)?'fin':/d[eé]marrage|croissance/i.test(p.nom)?'dem':null;if(!t||!p.prix)return;var m=/(\d+(?:[.,]\d+)?)\s*kg/i.exec((p.nom||'')+' '+(p.desc||'')+' '+(p.unite||''));o.push({id:String(i),nom:p.nom,prix:(typeof pa==='function'&&pa(p))?p.promo:p.prix,kg:m?parseFloat(m[1].replace(',','.')):50,type:t});});}catch(x){}return o;}
 window.addEventListener('message',function(e){if(e.data==='fxclose'){if(location.hash==='#simulateur'){history.back();}else{close();}}
+ if(e.data==='fxfeed'){close();history.replaceState(null,'',location.pathname);var tg=null;document.querySelectorAll('#fxc a.ct').forEach(function(a){if(!tg&&/aliment/i.test(a.textContent)){tg=document.getElementById(a.getAttribute('href').slice(1));}});if(!tg){tg=document.getElementById('prod');}if(tg){tg.scrollIntoView({behavior:'smooth',block:'start'});}}
+
+ if(e.data==='fxfeedreq'){try{fr.contentWindow.postMessage({t:'feed',list:feedList()},'*');}catch(x){}}
+ if(e.data&&e.data.t==='fxprodid'){close();history.replaceState(null,'',location.pathname);var bt=document.querySelector('[data-p="'+e.data.id+'"]');var cd=bt?bt.closest('.pc'):null;if(cd){cd.scrollIntoView({behavior:'smooth',block:'center'});cd.style.transition='box-shadow .4s';cd.style.boxShadow='0 0 0 4px #EC7C28';setTimeout(function(){cd.style.boxShadow='';},2200);}}
  if(e.data==='fxprod'){close();history.replaceState(null,'',location.pathname);var p=document.getElementById('prod');if(p){p.scrollIntoView({behavior:'smooth'});}}});
 sync();})();
 </script></body></html>
